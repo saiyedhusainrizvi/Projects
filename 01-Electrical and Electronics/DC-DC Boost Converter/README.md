@@ -20,13 +20,13 @@ The project compares three switching frequencies—100 kHz, 50 kHz, and 25 kHz�
 
 ## 3. Problem Statement and Design Specifications
 
-The problem addresses the variation in a single-cell Li-ion battery's voltage during discharge. A closed-loop boost converter is required to maintain a fixed output despite changes in the input voltage.
+The project addresses the variation in a single-cell Li-ion battery's voltage during discharge. A closed-loop boost converter is required to maintain a fixed output despite changes in the input voltage.
 
 | Parameter | Design specification |
 |---|---:|
-| Input voltage, \(V_{in}\) | 2.7–4.2 V |
-| Output voltage, \(V_o\) | 8 V DC |
-| Output current, \(I_o\) | 1 A |
+| Input voltage (Vin) | 2.7–4.2 V |
+| Output voltage (Vo) | 8 V DC |
+| Output current (Io) | 1 A |
 | Nominal load | 8 Ω |
 | Maximum inductor-current variation | 40% of average inductor current |
 | Maximum output-voltage ripple | 2% of output voltage (0.16 V) |
@@ -39,7 +39,7 @@ The problem statement requires at least three switching-frequency simulations, w
 
 The converter uses an inductor, controlled MOSFET switch, diode, output capacitor, load, and a closed-loop control system.
 
-### Closed-loop control concept
+### Closed-Loop Control Concept
 
 1. The output voltage is measured.
 2. The measured output is compared with the 8 V reference.
@@ -48,7 +48,7 @@ The converter uses an inductor, controlled MOSFET switch, diode, output capacito
 5. The PWM signal controls the MOSFET switching.
 6. The converter responds to input-voltage variations to regulate the output.
 
-### Functional workflow
+### Functional Workflow
 
 ```text
 Variable DC Input (2.7–4.2 V)
@@ -81,14 +81,14 @@ Variable DC Input (2.7–4.2 V)
 
 A boost converter is a DC–DC power converter that produces an output voltage higher than its input voltage. It operates by storing energy in an inductor during one switching interval and transferring that energy to the output during the other interval.
 
-### MOSFET ON state
+### MOSFET ON State
 
 - The MOSFET is switched ON.
 - The inductor stores energy from the input source.
 - The diode is reverse-biased in the ideal boost-converter operating condition.
 - The output capacitor supplies the load during this interval.
 
-### MOSFET OFF state
+### MOSFET OFF State
 
 - The MOSFET is switched OFF.
 - The inductor releases its stored energy.
@@ -97,11 +97,11 @@ A boost converter is a DC–DC power converter that produces an output voltage h
 
 By controlling the MOSFET duty ratio, the converter regulates the output voltage.
 
-### Ideal boost-converter duty ratio
+### Ideal Boost-Converter Duty Ratio
 
-\[
-D = 1-\frac{V_{in}}{V_o}
-\]
+```text
+D = 1 - (Vin / Vo)
+```
 
 For an 8 V output:
 
@@ -117,34 +117,33 @@ The ideal duty-ratio range required is approximately 0.475–0.6625.
 
 The component values are selected using ideal continuous-conduction-mode (CCM) boost-converter relations.
 
-### Inductor design
+### Inductor Design
 
 The average inductor current is estimated using the ideal power relation:
 
-\[
-I_{L,avg}\approx\frac{V_o I_o}{V_{in}}
-\]
+```text
+IL_avg = (Vo × Io) / Vin
+```
 
 The peak-to-peak inductor-current ripple is:
 
-\[
-\Delta I_L=\frac{V_{in}D}{L f_s}
-\]
+```text
+Delta_IL = (Vin × D) / (L × fs)
+```
 
 The percentage inductor-current variation is:
 
-\[
-\%\Delta I_L=
-\frac{\Delta I_L}{I_{L,avg}}\times100
-\]
+```text
+%Delta_IL = (Delta_IL / IL_avg) × 100
+```
 
 The design limit is 40% of the average inductor current.
 
-At \(V_{in}=4.2\text{ V}\):
+At Vin = 4.2 V:
 
-- \(D=1-4.2/8=0.475\)
-- \(I_{L,avg}=8/4.2\approx1.905\text{ A}\)
-- Maximum permitted ripple \(=0.40\times1.905\approx0.762\text{ A}\)
+- D = 1 - 4.2/8 = 0.475
+- IL_avg = 8/4.2 ≈ 1.905 A
+- Maximum permitted ripple = 0.40 × 1.905 ≈ 0.762 A
 
 The resulting minimum inductance estimates and selected values are:
 
@@ -154,28 +153,27 @@ The resulting minimum inductance estimates and selected values are:
 | 50 kHz | 52.4 μH | 60 μH |
 | 25 kHz | 104.8 μH | 120 μH |
 
-### Output capacitor design
+### Output Capacitor Design
 
 The ideal output-voltage ripple estimate is:
 
-\[
-\Delta V_o\approx\frac{I_oD}{C f_s}
-\]
+```text
+Delta_Vo ≈ (Io × D) / (C × fs)
+```
 
 The percentage output-voltage ripple is:
 
-\[
-\%\Delta V_o=
-\frac{\Delta V_o}{V_o}\times100
-\]
+```text
+%Delta_Vo = (Delta_Vo / Vo) × 100
+```
 
 The specified ripple limit is 2% of 8 V:
 
-\[
-\Delta V_{o,max}=0.02\times8=0.16\text{ V}
-\]
+```text
+Delta_Vo_max = 0.02 × 8 = 0.16 V
+```
 
-At \(V_{in}=2.7\text{ V}\), the ideal duty ratio is 0.6625. The calculated minimum capacitances and selected values are:
+At Vin = 2.7 V, the ideal duty ratio is 0.6625. The calculated minimum capacitances and selected values are:
 
 | Switching frequency | Calculated minimum C | Selected C |
 |---:|---:|---:|
@@ -195,9 +193,9 @@ Three MATLAB/Simulink model files are included, each using a different switching
 | `SwitchFreq50kHz.slx` | 50 kHz | 60 μH | 100 μF | 20 μs |
 | `SwitchFreq25kHz.slx` | 25 kHz | 120 μH | 260 μF | 40 μs |
 
-### PI controller settings 
+### PI Controller Settings
 
-| Switching frequency | Proportional gain, Kp | Integral gain, Ki | Duty clamp |
+| Switching frequency | Proportional gain (Kp) | Integral gain (Ki) | Duty clamp |
 |---:|---:|---:|---:|
 | 100 kHz | 0.02 | 30 | 0.05–0.75 |
 | 50 kHz | 0.02 | 25 | 0.05–0.75 |
@@ -205,7 +203,7 @@ Three MATLAB/Simulink model files are included, each using a different switching
 
 The controller uses output-voltage feedback and adjusts the PWM duty ratio according to the difference between the reference and measured output voltage.
 
-### Input-voltage profile
+### Input-Voltage Profile
 
 The controlled voltage source has a repeating input-voltage sequence:
 
@@ -223,13 +221,14 @@ The presentation includes waveform sections for each switching-frequency case.
 
 The signals identified in the presentation are:
 
-- **Output voltage:** blue trace.
-- **Controlled-source voltage:** yellow trace.
-- **Inductor current:** green trace.
-- **Diode current:** orange trace.
+- **Output voltage:** Blue trace.
+- **Controlled-source voltage:** Yellow trace.
+- **Inductor current:** Green trace.
+- **Diode current:** Orange trace.
 
+The problem statement asks for gate-pulse, inductor-current, diode-current and output-voltage waveforms for each frequency.
 
-### Ripple calculations reported in the presentation
+### Ripple Calculations
 
 The following values are analytical estimates based on ideal CCM equations and the selected model parameters. 
 
@@ -263,7 +262,7 @@ The three configurations use different switching frequencies and filter values w
 
 ### Observations
 
-- The 100 kHz and 50 kHz cases have the same ideal ripple estimates because their selected \(L f_s\) and \(C f_s\) products are equal.
+- The 100 kHz and 50 kHz cases have the same ideal ripple estimates because their selected L × fs and C × fs products are equal.
 - The 25 kHz case uses larger filter components and has the lowest calculated output-voltage ripple.
 - Higher switching frequency can reduce the required passive-component size, but switching losses may increase.
 - Lower switching frequency reduces the number of switching events but generally requires larger filter components.
@@ -275,22 +274,21 @@ The problem statement requires output-voltage regulation to be evaluated when th
 
 Two important measurements are:
 
-### Settling time
+### Settling Time
 
 The time taken by the output voltage to enter and remain within a specified tolerance band around 8 V after the input-voltage change.
 
 For a ±2% tolerance band:
 
-\[
-7.84\text{ V}\leq V_o\leq8.16\text{ V}
-\]
+```text
+7.84 V ≤ Vo ≤ 8.16 V
+```
 
 ### Overshoot
 
-\[
-\%\text{OS}=
-\frac{V_{o,peak}-8}{8}\times100
-\]
+```text
+%OS = ((Vo_peak - 8) / 8) × 100
+```
 
 ## 11. Challenges and Design Considerations
 
@@ -330,7 +328,6 @@ This project provides experience with:
 - Generating and analysing PWM-based switching behaviour.
 - Building and comparing MATLAB/Simulink models.
 - Evaluating the trade-offs associated with switching frequency and passive-component sizing.
-
 
 ## References
 
